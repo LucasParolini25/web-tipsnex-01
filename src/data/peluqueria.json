@@ -4,7 +4,7 @@
       "id": "barbero-carlos",
       "title": "Carlos Mendoza - Barbero Profesional",
       "description": "Especialista en cortes clásicos y modernos con 8 años de experiencia",
-      "image": "https://images.unsplash.com/photo-1621605815971-fbc98d665033",
+      "image": "/images/autos/fiat-cronos-4.webp",
       "category": "peluqueria",
       "subcategory": "Nuestro Equipo",
       "content": {
@@ -45,7 +45,7 @@
       "id": "barbero-martin",
       "title": "Martín López - Estilista Creativo",
       "description": "Barbero joven con técnicas innovadoras y estilos trendy",
-      "image": "https://images.unsplash.com/photo-1622286346003-c0fe5d4e1fb5",
+      "image": "/images/autos/peugeot-208-4.webp",
       "category": "peluqueria",
       "subcategory": "Nuestro Equipo",
       "content": {
@@ -86,7 +86,7 @@
       "id": "servicio-corte-hombre",
       "title": "Corte de Cabello Masculino",
       "description": "Corte profesional con lavado y secado incluido",
-      "image": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a",
+      "image": "/images/autos/fiat-cronos-extra.webp",
       "category": "peluqueria",
       "subcategory": "Servicios",
       "content": {
@@ -131,7 +131,7 @@
       "id": "servicio-barba",
       "title": "Cuidado y Arreglo de Barba",
       "description": "Servicio especializado en cuidado, recorte y estilizado de barba",
-      "image": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1",
+      "image": "/images/autos/peugeot-20-extra.webp",
       "category": "peluqueria",
       "subcategory": "Servicios",
       "content": {
@@ -175,7 +175,7 @@
       "id": "servicio-combo-completo",
       "title": "Combo Completo: Corte + Barba",
       "description": "Servicio integral que combina corte de cabello y arreglo de barba",
-      "image": "https://images.unsplash.com/photo-1622286346003-c0fe5d4e1fb5",
+      "image": "/images/autos/peugeot-208-4.webp",
       "category": "peluqueria",
       "subcategory": "Servicios",
       "content": {

@@ -21,10 +21,10 @@ const ItemDetail = () => {
     window.scrollTo(0, 0);
     
     // Buscar el item en todas las categorías
-    const allItems = Object.values(getItemsByCategory('excursiones'))
-      .concat(Object.values(getItemsByCategory('hospedajes')))
+    const allItems = Object.values(getItemsByCategory('tips'))
       .concat(Object.values(getItemsByCategory('alquiler-autos')))
-      .concat(Object.values(getItemsByCategory('tips')));
+      .concat(Object.values(getItemsByCategory('ropa-nieve')))
+      .concat(Object.values(getItemsByCategory('peluqueria')));
     
     const foundItem = allItems.find(t => t.id === itemId);
     
