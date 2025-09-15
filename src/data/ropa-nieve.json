@@ -1,0 +1,274 @@
+{
+  "ropaNieve": [
+    {
+      "id": "campera-ski-premium",
+      "title": "Campera de Esquí Premium",
+      "description": "Campera impermeable y transpirable para esquí y snowboard",
+      "image": "https://images.unsplash.com/photo-1551524164-6cf3f7b4d58a",
+      "category": "ropa-nieve",
+      "subcategory": "Camperas",
+      "content": {
+        "fullDescription": "Campera de alta calidad diseñada para deportes de nieve. Fabricada con materiales impermeables y transpirables que te mantendrán seco y cómodo durante toda la jornada en la montaña.",
+        "features": [
+          "Material impermeable y transpirable",
+          "Capucha ajustable",
+          "Bolsillos internos y externos",
+          "Puños ajustables",
+          "Forro térmico removible",
+          "Cremalleras resistentes al agua"
+        ]
+      },
+      "pricing": {
+        "price": "Venta: desde $45.000 / Alquiler: $8.000/día",
+        "promo": "20% descuento comprando online",
+        "currency": "ARS",
+        "futureDiscountAvailable": true
+      },
+      "location": {
+        "address": "Local principal NextIps",
+        "isMainLocation": true
+      },
+      "contact": {
+        "whatsapp": "+5492944674325",
+        "bookingType": "whatsapp"
+      },
+      "gallery": [
+        "https://images.unsplash.com/photo-1551524164-6cf3f7b4d58a",
+        "https://images.unsplash.com/photo-1578662996442-48f60103fc96"
+      ],
+      "tags": ["esquí", "snowboard", "impermeable"],
+      "featured": true,
+      "available": true,
+      "categorySpecific": {
+        "productType": "ambos",
+        "itemType": "campera",
+        "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+        "brand": "Genérico"
+      }
+    },
+    {
+      "id": "pantalon-ski-resistente",
+      "title": "Pantalón de Esquí Resistente",
+      "description": "Pantalón impermeable con protección térmica",
+      "image": "https://images.unsplash.com/photo-1578662996442-48f60103fc96",
+      "category": "ropa-nieve",
+      "subcategory": "Pantalones",
+      "content": {
+        "fullDescription": "Pantalón diseñado específicamente para deportes de nieve. Ofrece máxima protección contra el frío y la humedad, con refuerzos en zonas de mayor desgaste.",
+        "features": [
+          "Tejido impermeable",
+          "Aislamiento térmico",
+          "Refuerzos en rodillas",
+          "Cintura ajustable",
+          "Ventilación lateral",
+          "Bolsillos con cremallera"
+        ]
+      },
+      "pricing": {
+        "price": "Venta: desde $35.000 / Alquiler: $6.000/día",
+        "promo": "20% descuento comprando online",
+        "currency": "ARS",
+        "futureDiscountAvailable": true
+      },
+      "location": {
+        "address": "Local principal NextIps",
+        "isMainLocation": true
+      },
+      "contact": {
+        "whatsapp": "+5492944674325",
+        "bookingType": "whatsapp"
+      },
+      "gallery": [
+        "https://images.unsplash.com/photo-1578662996442-48f60103fc96"
+      ],
+      "tags": ["esquí", "snowboard", "térmico"],
+      "featured": true,
+      "available": true,
+      "categorySpecific": {
+        "productType": "ambos",
+        "itemType": "pantalon",
+        "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+        "brand": "Genérico"
+      }
+    },
+    {
+      "id": "guantes-impermeables",
+      "title": "Guantes Impermeables",
+      "description": "Guantes térmicos con grip antideslizante",
+      "image": "https://images.unsplash.com/photo-1544966503-7cc5ac882d5c",
+      "category": "ropa-nieve",
+      "subcategory": "Accesorios",
+      "content": {
+        "fullDescription": "Guantes especializados para deportes de nieve con tecnología de agarre y aislamiento térmico superior.",
+        "features": [
+          "Material impermeable",
+          "Aislamiento térmico",
+          "Grip antideslizante",
+          "Muñequera ajustable",
+          "Forro interior suave"
+        ]
+      },
+      "pricing": {
+        "price": "Venta: desde $12.000 / Alquiler: $2.500/día",
+        "promo": "20% descuento comprando online",
+        "currency": "ARS",
+        "futureDiscountAvailable": true
+      },
+      "location": {
+        "address": "Local principal NextIps",
+        "isMainLocation": true
+      },
+      "contact": {
+        "whatsapp": "+5492944674325",
+        "bookingType": "whatsapp"
+      },
+      "gallery": [
+        "https://images.unsplash.com/photo-1544966503-7cc5ac882d5c"
+      ],
+      "tags": ["guantes", "térmico", "grip"],
+      "featured": false,
+      "available": true,
+      "categorySpecific": {
+        "productType": "ambos",
+        "itemType": "guantes",
+        "sizes": ["S", "M", "L", "XL"],
+        "brand": "Genérico"
+      }
+    },
+    {
+      "id": "antiparras-uv",
+      "title": "Antiparras con Protección UV",
+      "description": "Antiparras de nieve con lentes antivaho",
+      "image": "https://images.unsplash.com/photo-1578228547542-c7d3ad2d4462",
+      "category": "ropa-nieve",
+      "subcategory": "Accesorios",
+      "content": {
+        "fullDescription": "Antiparras profesionales con protección UV y tecnología antivaho para máxima visibilidad en la montaña.",
+        "features": [
+          "Protección UV 100%",
+          "Lentes antivaho",
+          "Correa ajustable",
+          "Espuma suave",
+          "Ventilación lateral"
+        ]
+      },
+      "pricing": {
+        "price": "Venta: desde $18.000 / Alquiler: $3.500/día",
+        "promo": "20% descuento comprando online",
+        "currency": "ARS",
+        "futureDiscountAvailable": true
+      },
+      "location": {
+        "address": "Local principal NextIps",
+        "isMainLocation": true
+      },
+      "contact": {
+        "whatsapp": "+5492944674325",
+        "bookingType": "whatsapp"
+      },
+      "gallery": [
+        "https://images.unsplash.com/photo-1578228547542-c7d3ad2d4462"
+      ],
+      "tags": ["antiparras", "UV", "antivaho"],
+      "featured": false,
+      "available": true,
+      "categorySpecific": {
+        "productType": "ambos",
+        "itemType": "antiparras",
+        "sizes": ["Única"],
+        "brand": "Genérico"
+      }
+    },
+    {
+      "id": "combo-familiar",
+      "title": "Combo Familiar Completo",
+      "description": "Set completo para toda la familia: camperas, pantalones y accesorios",
+      "image": "https://images.unsplash.com/photo-1578662996442-48f60103fc96",
+      "category": "ropa-nieve",
+      "subcategory": "Combos",
+      "content": {
+        "fullDescription": "Combo completo ideal para familias que incluye camperas, pantalones, guantes y antiparras para 4 personas. Perfecto para familias que visitan Bariloche.",
+        "features": [
+          "Camperas para 4 personas",
+          "Pantalones para 4 personas",
+          "Guantes incluidos",
+          "Antiparras incluidas",
+          "Descuento por conjunto",
+          "Tallas variadas disponibles"
+        ]
+      },
+      "pricing": {
+        "price": "Alquiler: $25.000/día (familia 4 personas)",
+        "promo": "30% descuento vs alquiler individual",
+        "currency": "ARS",
+        "futureDiscountAvailable": true
+      },
+      "location": {
+        "address": "Local principal NextIps",
+        "isMainLocation": true
+      },
+      "contact": {
+        "whatsapp": "+5492944674325",
+        "bookingType": "whatsapp"
+      },
+      "gallery": [
+        "https://images.unsplash.com/photo-1578662996442-48f60103fc96",
+        "https://images.unsplash.com/photo-1551524164-6cf3f7b4d58a"
+      ],
+      "tags": ["combo", "familia", "descuento"],
+      "featured": true,
+      "available": true,
+      "categorySpecific": {
+        "productType": "alquiler",
+        "itemType": "combo",
+        "sizes": ["Familia 4 personas"],
+        "brand": "Genérico"
+      }
+    },
+    {
+      "id": "botas-nieve-termicas",
+      "title": "Botas de Nieve Térmicas",
+      "description": "Botas impermeables con aislamiento térmico superior",
+      "image": "https://images.unsplash.com/photo-1544966503-7cc5ac882d5c",
+      "category": "ropa-nieve",
+      "subcategory": "Calzado",
+      "content": {
+        "fullDescription": "Botas especializadas para nieve con tecnología de aislamiento térmico y suela antideslizante para máxima seguridad y comodidad.",
+        "features": [
+          "Aislamiento térmico hasta -20°C",
+          "Material impermeable",
+          "Suela antideslizante",
+          "Cordones resistentes",
+          "Forro interno térmico",
+          "Refuerzos en puntera"
+        ]
+      },
+      "pricing": {
+        "price": "Venta: desde $28.000 / Alquiler: $5.000/día",
+        "promo": "20% descuento comprando online",
+        "currency": "ARS",
+        "futureDiscountAvailable": true
+      },
+      "location": {
+        "address": "Local principal NextIps",
+        "isMainLocation": true
+      },
+      "contact": {
+        "whatsapp": "+5492944674325",
+        "bookingType": "whatsapp"
+      },
+      "gallery": [
+        "https://images.unsplash.com/photo-1544966503-7cc5ac882d5c"
+      ],
+      "tags": ["botas", "térmico", "antideslizante"],
+      "featured": false,
+      "available": true,
+      "categorySpecific": {
+        "productType": "ambos",
+        "itemType": "botas",
+        "sizes": ["35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45"],
+        "brand": "Genérico"
+      }
+    }
+  ]
+}

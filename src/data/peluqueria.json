@@ -1,0 +1,220 @@
+{
+  "peluqueria": [
+    {
+      "id": "barbero-carlos",
+      "title": "Carlos Mendoza - Barbero Profesional",
+      "description": "Especialista en cortes clásicos y modernos con 8 años de experiencia",
+      "image": "https://images.unsplash.com/photo-1621605815971-fbc98d665033",
+      "category": "peluqueria",
+      "subcategory": "Nuestro Equipo",
+      "content": {
+        "fullDescription": "Carlos cuenta con más de 8 años de experiencia en el mundo de la barbería. Se especializa en cortes clásicos, estilos modernos y cuidado de barba. Su pasión por el detalle y la atención personalizada lo convierten en el barbero ideal para lograr el look que buscas.",
+        "features": [
+          "8 años de experiencia",
+          "Especialista en cortes clásicos",
+          "Técnicas modernas de barbería",
+          "Cuidado de barba profesional",
+          "Asesoramiento personalizado",
+          "Atención al detalle"
+        ]
+      },
+      "location": {
+        "address": "Local principal NextIps",
+        "isMainLocation": true
+      },
+      "contact": {
+        "whatsapp": "+5492944674325",
+        "bookingType": "whatsapp"
+      },
+      "gallery": [
+        "https://images.unsplash.com/photo-1621605815971-fbc98d665033",
+        "https://images.unsplash.com/photo-1622286346003-c0fe5d4e1fb5"
+      ],
+      "tags": ["barbero", "experiencia", "clásico", "moderno"],
+      "featured": true,
+      "available": true,
+      "categorySpecific": {
+        "serviceType": "barbero-perfil",
+        "barberName": "Carlos Mendoza",
+        "experience": "8 años",
+        "specialties": ["Cortes clásicos", "Fade", "Cuidado de barba", "Estilos modernos"],
+        "workingHours": "Lunes a Viernes 9:00-18:00"
+      }
+    },
+    {
+      "id": "barbero-martin",
+      "title": "Martín López - Estilista Creativo",
+      "description": "Barbero joven con técnicas innovadoras y estilos trendy",
+      "image": "https://images.unsplash.com/photo-1622286346003-c0fe5d4e1fb5",
+      "category": "peluqueria",
+      "subcategory": "Nuestro Equipo",
+      "content": {
+        "fullDescription": "Martín es nuestro estilista más joven y creativo. Con 4 años de experiencia, se especializa en estilos modernos, degradados precisos y las últimas tendencias en barbería. Su enfoque fresco e innovador lo hace perfecto para clientes que buscan un look actual y vanguardista.",
+        "features": [
+          "4 años de experiencia",
+          "Especialista en estilos trendy",
+          "Degradados de precisión",
+          "Técnicas innovadoras",
+          "Seguimiento de tendencias",
+          "Enfoque creativo"
+        ]
+      },
+      "location": {
+        "address": "Local principal NextIps",
+        "isMainLocation": true
+      },
+      "contact": {
+        "whatsapp": "+5492944674325",
+        "bookingType": "whatsapp"
+      },
+      "gallery": [
+        "https://images.unsplash.com/photo-1622286346003-c0fe5d4e1fb5",
+        "https://images.unsplash.com/photo-1621605815971-fbc98d665033"
+      ],
+      "tags": ["barbero", "joven", "trendy", "innovador"],
+      "featured": true,
+      "available": true,
+      "categorySpecific": {
+        "serviceType": "barbero-perfil",
+        "barberName": "Martín López",
+        "experience": "4 años",
+        "specialties": ["Estilos modernos", "Degradados", "Tendencias", "Undercut"],
+        "workingHours": "Martes a Sábado 10:00-19:00"
+      }
+    },
+    {
+      "id": "servicio-corte-hombre",
+      "title": "Corte de Cabello Masculino",
+      "description": "Corte profesional con lavado y secado incluido",
+      "image": "https://images.unsplash.com/photo-1599351431202-1e0f0137899a",
+      "category": "peluqueria",
+      "subcategory": "Servicios",
+      "content": {
+        "fullDescription": "Servicio completo de corte masculino que incluye consulta personalizada, lavado con productos premium, corte profesional y secado. Nuestros barberos expertos te asesorarán para encontrar el estilo que mejor se adapte a tu rostro y personalidad.",
+        "features": [
+          "Consulta y asesoramiento personalizado",
+          "Lavado con productos premium",
+          "Corte profesional adaptado",
+          "Secado y peinado",
+          "Productos de acabado",
+          "Garantía de satisfacción"
+        ]
+      },
+      "pricing": {
+        "price": "$15.000",
+        "promo": "20% descuento reservando desde la página",
+        "currency": "ARS",
+        "futureDiscountAvailable": true
+      },
+      "location": {
+        "address": "Local principal NextIps",
+        "isMainLocation": true
+      },
+      "contact": {
+        "whatsapp": "+5492944674325",
+        "bookingType": "whatsapp"
+      },
+      "gallery": [
+        "https://images.unsplash.com/photo-1599351431202-1e0f0137899a",
+        "https://images.unsplash.com/photo-1621605815971-fbc98d665033"
+      ],
+      "tags": ["corte", "hombre", "lavado", "secado"],
+      "featured": true,
+      "available": true,
+      "categorySpecific": {
+        "serviceType": "corte-hombre",
+        "duration": "45 minutos",
+        "appointmentRequired": true
+      }
+    },
+    {
+      "id": "servicio-barba",
+      "title": "Cuidado y Arreglo de Barba",
+      "description": "Servicio especializado en cuidado, recorte y estilizado de barba",
+      "image": "https://images.unsplash.com/photo-1503951914875-452162b0f3f1",
+      "category": "peluqueria",
+      "subcategory": "Servicios",
+      "content": {
+        "fullDescription": "Servicio especializado en el cuidado de la barba que incluye recorte, perfilado, lavado con productos específicos y aplicación de aceites nutritivos. Ideal para mantener tu barba en perfecto estado.",
+        "features": [
+          "Recorte y perfilado profesional",
+          "Lavado con productos específicos",
+          "Aplicación de aceites nutritivos",
+          "Asesoramiento en cuidado",
+          "Técnicas de estilizado",
+          "Productos premium"
+        ]
+      },
+      "pricing": {
+        "price": "$12.000",
+        "promo": "20% descuento reservando desde la página",
+        "currency": "ARS",
+        "futureDiscountAvailable": true
+      },
+      "location": {
+        "address": "Local principal NextIps",
+        "isMainLocation": true
+      },
+      "contact": {
+        "whatsapp": "+5492944674325",
+        "bookingType": "whatsapp"
+      },
+      "gallery": [
+        "https://images.unsplash.com/photo-1503951914875-452162b0f3f1"
+      ],
+      "tags": ["barba", "cuidado", "aceites", "estilizado"],
+      "featured": false,
+      "available": true,
+      "categorySpecific": {
+        "serviceType": "corte-hombre",
+        "duration": "30 minutos",
+        "appointmentRequired": true
+      }
+    },
+    {
+      "id": "servicio-combo-completo",
+      "title": "Combo Completo: Corte + Barba",
+      "description": "Servicio integral que combina corte de cabello y arreglo de barba",
+      "image": "https://images.unsplash.com/photo-1622286346003-c0fe5d4e1fb5",
+      "category": "peluqueria",
+      "subcategory": "Servicios",
+      "content": {
+        "fullDescription": "Nuestro servicio más completo que incluye corte de cabello profesional y cuidado integral de barba. La opción perfecta para un cambio de look completo con el mejor precio.",
+        "features": [
+          "Corte de cabello completo",
+          "Cuidado integral de barba",
+          "Lavado premium",
+          "Productos de acabado",
+          "Asesoramiento completo",
+          "Descuento por combo"
+        ]
+      },
+      "pricing": {
+        "price": "$22.000",
+        "promo": "25% descuento vs servicios separados + 20% extra reservando online",
+        "currency": "ARS",
+        "futureDiscountAvailable": true
+      },
+      "location": {
+        "address": "Local principal NextIps",
+        "isMainLocation": true
+      },
+      "contact": {
+        "whatsapp": "+5492944674325",
+        "bookingType": "whatsapp"
+      },
+      "gallery": [
+        "https://images.unsplash.com/photo-1622286346003-c0fe5d4e1fb5",
+        "https://images.unsplash.com/photo-1599351431202-1e0f0137899a"
+      ],
+      "tags": ["combo", "corte", "barba", "completo"],
+      "featured": true,
+      "available": true,
+      "categorySpecific": {
+        "serviceType": "corte-hombre",
+        "duration": "75 minutos",
+        "appointmentRequired": true
+      }
+    }
+  ]
+}
