@@ -11,18 +11,17 @@ import { Item } from '@/types/category';
 
 // Seleccionar un item de cada categoría para mostrar
 const FEATURED_ITEMS = [
-  // Excursiones
-  TIPS_DATA['excursiones'][0],
-  // Hospedajes
-  TIPS_DATA['hospedajes'][0],
+  // Tips (incluye excursiones y hospedajes migrados)
+  TIPS_DATA['tips'][0],
+  TIPS_DATA['tips'][8], // Una excursión migrada
+  TIPS_DATA['tips'][14], // Un hospedaje migrado
   // Autos
   TIPS_DATA['alquiler-autos'][0],
-  // Tips
-  TIPS_DATA['tips'][0],
-  // Más excursiones
-  TIPS_DATA['excursiones'][1],
-  // Más hospedajes
-  TIPS_DATA['hospedajes'][1],
+  TIPS_DATA['alquiler-autos'][1],
+  // Ropa de Nieve
+  TIPS_DATA['ropa-nieve'][0],
+  // Peluquería
+  TIPS_DATA['peluqueria'][0],
 ].filter(item => item !== undefined);
 
 const Index = () => {

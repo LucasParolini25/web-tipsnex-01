@@ -6,14 +6,14 @@ const CATEGORIES = [{
   name: 'Tips',
   path: '/categoria/tips'
 }, {
-  name: 'Alquiler de autos',
+  name: 'Alquiler de Autos',
   path: '/categoria/alquiler-autos'
 }, {
-  name: 'Hospedajes',
-  path: '/categoria/hospedajes'
+  name: 'Ropa de Nieve',
+  path: '/categoria/ropa-nieve'
 }, {
-  name: 'Excursiones',
-  path: '/categoria/excursiones'
+  name: 'Peluquería',
+  path: '/categoria/peluqueria'
 }, {
   name: 'Contacto',
   path: '/contacto'

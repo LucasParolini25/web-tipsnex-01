@@ -14,7 +14,7 @@ import SectionHeader from '@/components/layout/SectionHeader';
 import { useLocation } from 'react-router-dom';
 
 // Valores válidos de categoría
-const VALID_CATEGORIES = ['excursiones', 'hospedajes', 'alquiler-autos', 'tips'] as const;
+const VALID_CATEGORIES = ['tips', 'alquiler-autos', 'ropa-nieve', 'peluqueria'] as const;
 
 type ValidCategory = typeof VALID_CATEGORIES[number];
 

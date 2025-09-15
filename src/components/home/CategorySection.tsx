@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import { ChevronRight, Map, Hotel, Car } from 'lucide-react';
+import { ChevronRight, Map, Car, Snowflake, Scissors } from 'lucide-react';
 
 interface Category {
   id: string;
@@ -15,20 +15,12 @@ interface Category {
 
 const CATEGORIES: Category[] = [
   {
-    id: 'excursiones',
-    title: 'Excursiones',
-    description: 'Descubre los mejores circuitos y actividades al aire libre para disfrutar de los paisajes de la Patagonia.',
-    image: 'https://images.unsplash.com/photo-1433086966358-54859d0ed716',
+    id: 'tips',
+    title: 'Tips y Recomendaciones',
+    description: 'Consejos esenciales, excursiones recomendadas y alojamientos para tu viaje perfecto a Bariloche.',
+    image: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05',
     icon: <Map className="h-8 w-8" />,
-    link: '/categoria/excursiones'
-  },
-  {
-    id: 'hospedajes',
-    title: 'Hospedajes',
-    description: 'Encuentra alojamientos con las mejores vistas y servicios para tu estadía perfecta en Bariloche.',
-    image: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9',
-    icon: <Hotel className="h-8 w-8" />,
-    link: '/categoria/hospedajes'
+    link: '/categoria/tips'
   },
   {
     id: 'alquiler-autos',
@@ -37,6 +29,22 @@ const CATEGORIES: Category[] = [
     image: 'https://images.unsplash.com/photo-1504893524553-b855bce32c67',
     icon: <Car className="h-8 w-8" />,
     link: '/categoria/alquiler-autos'
+  },
+  {
+    id: 'ropa-nieve',
+    title: 'Ropa de Nieve',
+    description: 'Venta y alquiler de ropa especializada para deportes de nieve. Equipate para disfrutar la montaña.',
+    image: 'https://images.unsplash.com/photo-1551524164-6cf3f7b4d58a',
+    icon: <Snowflake className="h-8 w-8" />,
+    link: '/categoria/ropa-nieve'
+  },
+  {
+    id: 'peluqueria',
+    title: 'Peluquería',
+    description: 'Servicios profesionales de barbería y estilismo masculino. Barberos expertos para tu mejor look.',
+    image: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033',
+    icon: <Scissors className="h-8 w-8" />,
+    link: '/categoria/peluqueria'
   }
 ];
 
