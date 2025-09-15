@@ -1,50 +1,8 @@
 import { Item, CategoryType, UnifiedItem } from '@/types/category';
-import excursionesData from '@/data/excursiones.json';
-import hospedajesData from '@/data/hospedajes.json';
 import autosData from '@/data/autos.json';
 import tipsData from '@/data/tips.json';
 import ropaNieveData from '@/data/ropa-nieve.json';
 import peluqueriaData from '@/data/peluqueria.json';
-
-// Función para mapear excursiones
-const mapExcursiones = (data: any): Item[] => {
-  return data.excursiones.map((item: any) => ({
-    id: item.id,
-    title: item.title,
-    description: item.description,
-    image: item.image,
-    fullDescription: item.fullDescription || '',
-    gallery: item.gallery || [],
-    category: item.category,
-    subcategory: item.subcategory,
-    price: item.price,
-    duration: item.duration,
-    excursionType: item.excursionType,
-    meetingPoint: item.meetingPoint,
-    includes: item.includes || [],
-    notIncludes: item.notIncludes || [],
-    recommendations: item.recommendations || [],
-    whatsappLink: item.whatsappLink
-  }));
-};
-
-// Función para mapear hospedajes
-const mapHospedajes = (data: any): Item[] => {
-  return data.hospedajes.map((item: any) => ({
-    id: item.id,
-    title: item.title,
-    description: item.description,
-    image: item.image,
-    fullDescription: item.fullDescription,
-    gallery: item.gallery,
-    category: item.category,
-    subcategory: item.subcategory,
-    price: item.price,
-    amenities: item.amenities,
-    location: item.location,
-    whatsappLink: item.whatsappLink
-  }));
-};
 
 // Función para mapear autos (NUEVA ESTRUCTURA)
 const mapAutos = (data: any): Item[] => {
