@@ -46,7 +46,7 @@ const Contact = () => {
   }, []);
 
   const initMap = () => {
-    const L = (window as any).L;
+    const L = (window as unknown as { L: typeof import('leaflet') }).L;
     if (!L) return;
 
     // Crear el mapa

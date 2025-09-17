@@ -23,7 +23,7 @@ const AdminTipsList = () => {
         await new Promise(resolve => setTimeout(resolve, 1000));
         
         // Extraemos todos los tips de las categorías
-        let allTips: Tip[] = [];
+        const allTips: Tip[] = [];
         categoryData.forEach(category => {
           category.tips.forEach(tip => {
             allTips.push({

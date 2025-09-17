@@ -4,9 +4,31 @@ import tipsData from '@/data/tips.json';
 import ropaNieveData from '@/data/ropa-nieve.json';
 import peluqueriaData from '@/data/peluqueria.json';
 
+// Interfaces para datos JSON
+interface AutoJSON {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  category: string;
+  subcategory: string;
+  content?: {
+    fullDescription?: string;
+    features?: string[];
+  };
+  pricing?: { price?: string };
+  location?: { address?: string };
+  contact?: { whatsapp?: string };
+  gallery?: string[];
+}
+
+interface AutosData {
+  autos: AutoJSON[];
+}
+
 // Función para mapear autos (NUEVA ESTRUCTURA)
-const mapAutos = (data: any): Item[] => {
-  return data.autos.map((item: any) => ({
+const mapAutos = (data: AutosData): Item[] => {
+  return data.autos.map((item: AutoJSON) => ({
     id: item.id,
     title: item.title,
     description: item.description,
@@ -21,10 +43,34 @@ const mapAutos = (data: any): Item[] => {
     whatsappLink: item.contact?.whatsapp ? `https://wa.me/${item.contact.whatsapp.replace(/\D/g, '')}` : undefined
   }));
 };
+
+// Interfaces para ropa de nieve
+interface RopaJSON {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  category: string;
+  subcategory: string;
+  content?: {
+    fullDescription?: string;
+    details?: string[];
+  };
+  pricing?: {
+    sale?: string;
+    rental?: string;
+  };
+  gallery?: string[];
+  contact?: { whatsapp?: string };
+}
+
+interface RopaData {
+  ropaNieve: RopaJSON[];
+}
 
 // Función para mapear ropa de nieve
-const mapRopaNieve = (data: any): Item[] => {
-  return data.ropaNieve.map((item: any) => ({
+const mapRopaNieve = (data: RopaData): Item[] => {
+  return data.ropaNieve.map((item: RopaJSON) => ({
     id: item.id,
     title: item.title,
     description: item.description,
@@ -40,9 +86,31 @@ const mapRopaNieve = (data: any): Item[] => {
   }));
 };
 
+// Interfaces para peluquería
+interface PeluqueriaJSON {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  category: string;
+  subcategory: string;
+  content?: {
+    fullDescription?: string;
+    features?: string[];
+  };
+  pricing?: { price?: string };
+  location?: { address?: string };
+  contact?: { whatsapp?: string };
+  gallery?: string[];
+}
+
+interface PeluqueriaData {
+  peluqueria: PeluqueriaJSON[];
+}
+
 // Función para mapear peluquería
-const mapPeluqueria = (data: any): Item[] => {
-  return data.peluqueria.map((item: any) => ({
+const mapPeluqueria = (data: PeluqueriaData): Item[] => {
+  return data.peluqueria.map((item: PeluqueriaJSON) => ({
     id: item.id,
     title: item.title,
     description: item.description,
@@ -58,9 +126,26 @@ const mapPeluqueria = (data: any): Item[] => {
   }));
 };
 
+// Interfaces para tips
+interface TipJSON {
+  id: string;
+  titulo: string;
+  descripcion: string;
+  image?: string;
+  categoria: string;
+  relevancia?: string;
+  ubicacion?: string;
+  recommendations?: string[];
+  whatsappLink?: string;
+}
+
+interface TipsData {
+  tips: TipJSON[];
+}
+
 // Función para mapear tips
-const mapTips = (data: any): Item[] => {
-  return data.tips.map((item: any) => ({
+const mapTips = (data: TipsData): Item[] => {
+  return data.tips.map((item: TipJSON) => ({
     id: item.id,
     title: item.titulo,
     description: item.descripcion,
