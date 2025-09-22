@@ -4,7 +4,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { ArrowLeft, Share2, Instagram, MapPin, ExternalLink, ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react';
 import { Item } from '@/types/category';
-import { getItemsByCategory } from '@/pages/category/utils/categoryData';
+import { getCategoryData } from '@/pages/category/utils/categoryData';
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { toast } from "sonner";
@@ -15,30 +15,58 @@ const ItemDetail = () => {
   const navigate = useNavigate();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [item, setItem] = useState<Item | null>(null);
-  
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
-    // Resetear la página al principio
-    window.scrollTo(0, 0);
-    
-    // Buscar el item en todas las categorías
-    const allItems = Object.values(getItemsByCategory('tips'))
-      .concat(Object.values(getItemsByCategory('alquiler-autos')))
-      .concat(Object.values(getItemsByCategory('ropa-nieve')))
-      .concat(Object.values(getItemsByCategory('peluqueria')));
-    
-    const foundItem = allItems.find(t => t.id === itemId);
-    
-    if (foundItem) {
-      setItem(foundItem);
-      setCurrentImageIndex(0);
-    } else {
-      // Si no se encuentra el item, redirigir a la página de inicio
-      navigate('/');
-    }
+    const findItemInAllCategories = async () => {
+      // Resetear la página al principio
+      window.scrollTo(0, 0);
+      setLoading(true);
+
+      try {
+        // Cargar datos de todas las categorías
+        const [tipsData, autosData, ropaData, peluqueriaData] = await Promise.all([
+          getCategoryData('tips'),
+          getCategoryData('alquiler-autos'),
+          getCategoryData('ropa-nieve'),
+          getCategoryData('peluqueria')
+        ]);
+
+        // Buscar el item en todas las categorías
+        const allItems = [...tipsData, ...autosData, ...ropaData, ...peluqueriaData];
+        const foundItem = allItems.find(item => item.id === itemId);
+
+        if (foundItem) {
+          setItem(foundItem);
+          setCurrentImageIndex(0);
+        } else {
+          // Si no se encuentra el item, redirigir a la página de inicio
+          console.warn(`Item con ID ${itemId} no encontrado`);
+          navigate('/');
+        }
+      } catch (error) {
+        console.error('Error cargando datos para ItemDetail:', error);
+        navigate('/');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    findItemInAllCategories();
   }, [itemId, navigate]);
   
+  if (loading) {
+    return (
+      <MainLayout>
+        <div className="min-h-screen flex items-center justify-center">
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"></div>
+        </div>
+      </MainLayout>
+    );
+  }
+
   if (!item) {
-    return null; // O un componente de carga
+    return null;
   }
   
   // Obtener todas las imágenes disponibles

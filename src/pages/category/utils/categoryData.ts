@@ -1,8 +1,4 @@
 import { Item, CategoryType, UnifiedItem } from '@/types/category';
-import autosData from '@/data/autos.json';
-import tipsData from '@/data/tips.json';
-import ropaNieveData from '@/data/ropa-nieve.json';
-import peluqueriaData from '@/data/peluqueria.json';
 
 // Interfaces para datos JSON
 interface AutoJSON {
@@ -159,27 +155,77 @@ const mapTips = (data: TipsData): Item[] => {
   }));
 };
 
-// DATOS ACTUALIZADOS CON NUEVAS CATEGORÍAS Y MIGRACIONES COMPLETAS
-export const TIPS_DATA: Record<CategoryType, Item[]> = {
-  'alquiler-autos': mapAutos(autosData),
-  'ropa-nieve': mapRopaNieve(ropaNieveData),
-  'peluqueria': mapPeluqueria(peluqueriaData),
-  'tips': mapTips(tipsData) // Ahora incluye excursiones y hospedajes migrados
+// CARGA DINÁMICA DE DATOS JSON
+const loadCategoryData = async (category: CategoryType) => {
+  switch (category) {
+    case 'tips':
+      return import('@/data/tips.json');
+    case 'alquiler-autos':
+      return import('@/data/autos.json');
+    case 'ropa-nieve':
+      return import('@/data/ropa-nieve.json');
+    case 'peluqueria':
+      return import('@/data/peluqueria.json');
+    default:
+      throw new Error(`Categoría no soportada: ${category}`);
+  }
 };
 
-export const getItemsByCategory = (categoryId: CategoryType): Item[] => {
-  switch (categoryId) {
-    case 'alquiler-autos':
-      return mapAutos(autosData);
-    case 'ropa-nieve':
-      return mapRopaNieve(ropaNieveData);
-    case 'peluqueria':
-      return mapPeluqueria(peluqueriaData);
-    case 'tips':
-      return mapTips(tipsData); // Incluye todas las migraciones
-    default:
-      return [];
+// Cache para datos cargados
+const dataCache = new Map<CategoryType, Item[]>();
+
+// Función principal para obtener datos de categoría
+export const getCategoryData = async (category: CategoryType): Promise<Item[]> => {
+  // Verificar cache primero
+  if (dataCache.has(category)) {
+    return dataCache.get(category)!;
   }
+
+  try {
+    // Cargar datos dinámicamente
+    const moduleData = await loadCategoryData(category);
+    let items: Item[];
+
+    // Mapear según el tipo de categoría
+    switch (category) {
+      case 'tips':
+        items = mapTips(moduleData.default as TipsData);
+        break;
+      case 'alquiler-autos':
+        items = mapAutos(moduleData.default as AutosData);
+        break;
+      case 'ropa-nieve':
+        items = mapRopaNieve(moduleData.default as RopaData);
+        break;
+      case 'peluqueria':
+        items = mapPeluqueria(moduleData.default as PeluqueriaData);
+        break;
+      default:
+        items = [];
+    }
+
+    // Guardar en cache
+    dataCache.set(category, items);
+    return items;
+  } catch (error) {
+    console.error(`Error cargando datos para categoría ${category}:`, error);
+    return [];
+  }
+};
+
+// DATOS ESTÁTICOS MANTENIDOS PARA RETROCOMPATIBILIDAD (DEPRECATED)
+// TODO: Migrar completamente a getCategoryData()
+export const TIPS_DATA: Record<CategoryType, Item[]> = {
+  'alquiler-autos': [],
+  'ropa-nieve': [],
+  'peluqueria': [],
+  'tips': [] // Usar getCategoryData() en su lugar
+};
+
+// DEPRECATED: Usar getCategoryData() en su lugar
+export const getItemsByCategory = (categoryId: CategoryType): Item[] => {
+  console.warn('getItemsByCategory está deprecated. Usa getCategoryData() para lazy loading.');
+  return TIPS_DATA[categoryId] || [];
 };
 
 export const CATEGORY_TITLES: Record<CategoryType, string> = {

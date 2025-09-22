@@ -7,7 +7,7 @@ import CategoryFilters from './components/CategoryFilters';
 import CategoryMobileFilters from './components/CategoryMobileFilters';
 import ItemList from './components/ItemList';
 import { Item, CategoryType } from '@/types/category';
-import { getItemsByCategory } from './utils/categoryData';
+import { getCategoryData } from './utils/categoryData';
 import MainLayout from '@/components/layout/MainLayout';
 import { SECTION_DATA, SectionData } from '@/utils/sectionData';
 import SectionHeader from '@/components/layout/SectionHeader';
@@ -32,16 +32,30 @@ const CategoryPage = () => {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [items, setItems] = useState<Item[]>([]);
   const [filteredItems, setFilteredItems] = useState<Item[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (categoryId && VALID_CATEGORIES.includes(categoryId as ValidCategory)) {
-      const categoryItems = getItemsByCategory(categoryId as CategoryType);
-      setItems(categoryItems);
-      setFilteredItems(categoryItems);
-    } else {
-      // Si la categoría no es válida, redirigir a la página principal
-      window.location.href = '/';
-    }
+    const loadCategoryItems = async () => {
+      if (categoryId && VALID_CATEGORIES.includes(categoryId as ValidCategory)) {
+        setLoading(true);
+        try {
+          const categoryItems = await getCategoryData(categoryId as CategoryType);
+          setItems(categoryItems);
+          setFilteredItems(categoryItems);
+        } catch (error) {
+          console.error('Error cargando datos de categoría:', error);
+          setItems([]);
+          setFilteredItems([]);
+        } finally {
+          setLoading(false);
+        }
+      } else {
+        // Si la categoría no es válida, redirigir a la página principal
+        window.location.href = '/';
+      }
+    };
+
+    loadCategoryItems();
   }, [categoryId]);
 
   useEffect(() => {
@@ -72,6 +86,17 @@ const CategoryPage = () => {
   // Si no hay categoría válida, no renderizar nada
   if (!categoryId || !VALID_CATEGORIES.includes(categoryId as ValidCategory)) {
     return null;
+  }
+
+  // Loading state
+  if (loading) {
+    return (
+      <MainLayout>
+        <div className="min-h-screen flex items-center justify-center">
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"></div>
+        </div>
+      </MainLayout>
+    );
   }
 
   // Obtener datos de la sección con valores por defecto
