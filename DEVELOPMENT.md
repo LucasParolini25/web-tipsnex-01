@@ -2,32 +2,133 @@
 
 ## 🚀 En Desarrollo Activo
 
-### [DEV-001] Implementar Tips Aleatorios en Home
-- **Prioridad**: Alta ⭐
+### [DEV-005] Services Grid Component - Rediseño Peluquería
+- **Prioridad**: Alta ⭐⭐
 - **Estimación**: 1 día
 - **Branch**: `claude`
 - **Status**: Ready to Start
-- **Origen**: IDEAS_FUTURAS.md #1
+- **Origen**: Brainstorming Session - Rediseño Sección Peluquería
 - **Archivos involucrados**:
-  - `src/components/Home.tsx`
-  - `src/data/tips.json`
-  - `src/utils/randomTips.ts` (crear)
+  - `src/pages/CategoryPage.tsx` (modificar sección peluquería)
+  - `src/components/categories/ServicesGrid.tsx` (crear)
+  - `src/components/categories/ServiceCard.tsx` (actualizar)
 - **Descripción técnica**:
-  Reemplazar sección "Items destacados" con sistema de tips aleatorios que muestre 3-4 tips diferentes cada vez que se carga la página
+  Crear grid de 3 servicios principales con cards especializados
+- **Servicios a implementar**:
+  - **CORTE**: "Clásico o moderno. Marcamos tendencia combinando máquinas y tijeras."
+  - **BARBA**: "Afeitada tradicional o recorte de barba. Contamos con el servicio de toalla caliente."
+  - **NIÑOS**: "El mini BACAN sabe lo que quiere, por eso atendemos sus antojos."
 - **Tareas específicas**:
-  - [ ] Crear utility function `getRandomTips(count: number)`
-  - [ ] Modificar Home.tsx para usar tips aleatorios
-  - [ ] Implementar re-shuffling en cada visita
-  - [ ] Testing responsive design y performance
-  - [ ] Verificar carga correcta de datos JSON
+  - [ ] Crear ServicesGrid component responsive
+  - [ ] Actualizar ServiceCard con nuevos textos
+  - [ ] Implementar grid 1→2→3 columnas según breakpoint
+  - [ ] Integrar en CategoryPage para peluquería
+  - [ ] Testing responsive y colores NextIps
 - **Criterios de éxito**:
-  - [ ] Función de selección aleatoria implementada
-  - [ ] Tips se muestran correctamente en home
-  - [ ] Performance mantenida (sin impacto en loading)
-  - [ ] Responsive design conservado
-  - [ ] Tips diferentes en cada refresh
+  - [ ] Grid responsive funcionando
+  - [ ] 3 servicios con textos específicos
+  - [ ] Colores NextIps aplicados
+  - [ ] Integration smooth en CategoryPage
+
+### [DEV-006] Tendencias Gallery con Lightbox
+- **Prioridad**: Alta ⭐
+- **Estimación**: 1.5 días
+- **Branch**: `claude`
+- **Status**: Backlog
+- **Origen**: Brainstorming Session - Rediseño Sección Peluquería
+- **Archivos involucrados**:
+  - `src/components/categories/TendenciasGallery.tsx` (crear)
+  - `src/components/ui/Lightbox.tsx` (crear)
+  - `/public/images/peluqueria/tendencias/` (crear directorio)
+- **Descripción técnica**:
+  Galería responsive de trabajos realizados con lightbox modal
+- **Tareas específicas**:
+  - [ ] Crear TendenciasGallery component
+  - [ ] Implementar Lightbox modal component
+  - [ ] Grid responsive para 4+ fotos
+  - [ ] Navegación entre fotos (prev/next)
+  - [ ] Añadir fotos de trabajos realizados
+- **Criterios de éxito**:
+  - [ ] Galería responsive funcionando
+  - [ ] Lightbox con navegación smooth
+  - [ ] Mínimo 4 fotos de calidad
+  - [ ] Performance optimizada
+
+### [DEV-007] Appointment Form Component
+- **Prioridad**: Alta ⭐
+- **Estimación**: 1 día
+- **Branch**: `claude`
+- **Status**: Backlog
+- **Origen**: Brainstorming Session - Rediseño Sección Peluquería
+- **Archivos involucrados**:
+  - `src/components/categories/AppointmentForm.tsx` (crear)
+  - `src/utils/whatsappMessage.ts` (crear)
+- **Descripción técnica**:
+  Formulario de citas que genera mensaje WhatsApp estructurado
+- **Campos del formulario**:
+  - Nombre (requerido)
+  - Teléfono (requerido)
+  - Servicio (dropdown: Corte, Barba, Niños, Corte+Barba)
+  - Fecha preferida (requerido)
+  - Horario (dropdown: Mañana/Tarde/Sin preferencia)
+  - Comentarios (opcional)
+- **Tareas específicas**:
+  - [ ] Crear AppointmentForm con validaciones
+  - [ ] Implementar dropdowns con opciones específicas
+  - [ ] Crear utility para generar mensaje WhatsApp
+  - [ ] Testing de validaciones y UX
+- **Criterios de éxito**:
+  - [ ] Formulario con validaciones completas
+  - [ ] Mensaje WhatsApp estructurado generado
+  - [ ] UX smooth y responsive
+  - [ ] Integración con número WhatsApp existente
+
+### [DEV-008] WhatsApp Appointment Message Generator
+- **Prioridad**: Alta ⭐
+- **Estimación**: 0.5 días
+- **Branch**: `claude`
+- **Status**: Backlog
+- **Origen**: Brainstorming Session - Rediseño Sección Peluquería
+- **Archivos involucrados**:
+  - `src/utils/appointmentMessage.ts` (crear)
+- **Descripción técnica**:
+  Utility para generar mensajes WhatsApp estructurados con datos del formulario
+- **Template mensaje**:
+  ```
+  🏡 *NEXTIPS - Solicitud de Cita*
+
+  👤 *Cliente:* [Nombre]
+  📞 *Teléfono:* [Teléfono]
+  ✂️ *Servicio:* [Servicio seleccionado]
+  📅 *Fecha preferida:* [Fecha]
+  🕒 *Horario:* [Mañana/Tarde/Sin preferencia]
+  💬 *Comentarios:* [Comentarios o "Sin comentarios"]
+
+  ¡Esperamos tu confirmación! 🤘
+  ```
+- **Tareas específicas**:
+  - [ ] Crear template de mensaje estructurado
+  - [ ] Función de formateo de datos
+  - [ ] URL encode para WhatsApp
+  - [ ] Testing con diferentes combinaciones
+- **Criterios de éxito**:
+  - [ ] Mensaje bien estructurado y legible
+  - [ ] Branding NextIps incluido
+  - [ ] URL encoding correcto
+  - [ ] Todos los campos incluidos
 
 ## ⏳ Sprint Backlog (Próximas 2 semanas)
+
+### [DEV-001] Implementar Tips Aleatorios en Home ✅
+- **Prioridad**: Media
+- **Estimación**: 1 día
+- **Branch**: `claude`
+- **Status**: ✅ COMPLETADO
+- **Origen**: IDEAS_FUTURAS.md #1
+- **Resultado**: Tips aleatorios implementados con éxito en Home
+- **Archivos creados/modificados**:
+  - `src/utils/randomTips.ts` ✅
+  - `src/pages/Index.tsx` ✅
 
 ### [DEV-002] ItemList Component Especializado
 - **Prioridad**: Media
@@ -98,6 +199,11 @@
 
 ## ✅ Completadas (Últimas 5)
 
+### [DEV-001] Tips Aleatorios en Home
+- **Completado**: 2025-09-24
+- **Resultado**: Sistema de tips aleatorios funcionando en Home
+- **Archivos**: `src/utils/randomTips.ts`, `src/pages/Index.tsx`
+
 ### [DEV-000] FASES 5, 6 & 7 - Performance + Hotfixes
 - **Completado**: 2025-09-17
 - **Resultado**: 93% reducción bundle size + ItemDetail fix
@@ -121,5 +227,17 @@ Verificación: npm run dev && git status
 
 ---
 
-**Última actualización**: 2025-09-22
-**Items en desarrollo**: 1 | **Items en backlog**: 3
+**Última actualización**: 2025-09-24
+**Items en desarrollo**: 4 | **Items en backlog**: 4
+
+## 🎯 **FEATURE SPOTLIGHT: Rediseño Sección Peluquería**
+
+**Complejidad total**: Media (3-4 días)
+**Objetivo**: Sección completa con servicios, galería y formulario de citas
+**Valor de negocio**: Alto - Conversión directa a citas WhatsApp
+
+### Stack Técnico Requerido:
+- **Components**: ServicesGrid, TendenciasGallery, AppointmentForm, Lightbox
+- **Utilities**: appointmentMessage, whatsappMessage
+- **Assets**: Directorio `/images/peluqueria/tendencias/`
+- **Integration**: CategoryPage, colores NextIps

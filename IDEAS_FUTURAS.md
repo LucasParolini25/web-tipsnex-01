@@ -3,13 +3,21 @@
 ## 🚀 **Pendientes Priorizadas**
 
 ### 🎯 **Alta Prioridad**
-1. **Tips Aleatorios en Home**
-   - Reemplazar "Items destacados" con tips dinámicos aleatorios
-   - Mostrar 3-4 tips rotando cada vez que se carga la página
+1. **🚀 EN DESARROLLO: Rediseño Sección Peluquería**
+   - Services Grid con 3 servicios principales (CORTE, BARBA, NIÑOS)
+   - Tendencias Gallery con lightbox modal
+   - Formulario de citas con generación mensaje WhatsApp
+   - Categoría: Feature Enhancement
+   - Effort: Large (3-4 días)
+   - **Tasks**: DEV-005, DEV-006, DEV-007, DEV-008
+
+2. **✅ COMPLETADO: Tips Aleatorios en Home**
+   - ✅ Reemplazado "Items destacados" con tips dinámicos aleatorios
+   - ✅ Muestra 4 tips rotando cada vez que se carga la página
    - Categoría: UX Enhancement
    - Effort: Medium
 
-2. **ItemList Component Especializado**
+3. **ItemList Component Especializado**
    - Usar componentes especializados por categoría en lugar de TipCard genérico
    - `tips` → TipCard (actual)
    - `ropa-nieve` → RopaCard
@@ -48,7 +56,7 @@
 
 7. **Content Expansion**
    - Más productos de ropa de nieve
-   - Servicios adicionales de peluquería
+   - ⚡ Servicios adicionales de peluquería (PARCIALMENTE EN DEV-005)
    - Nuevos tips de viaje
    - Categoría: Content
    - Effort: Large
@@ -152,5 +160,6 @@
 
 ---
 
-**Última actualización**: 2025-09-17 01:00
-**Estado**: Ideas documentadas y priorizadas para futuras sesiones
+**Última actualización**: 2025-09-24
+**Estado**: Rediseño Peluquería EN DESARROLLO | Tips Aleatorios COMPLETADO
+**Items activos**: 1 EN DESARROLLO | 1 COMPLETADO | 16 PENDIENTES
