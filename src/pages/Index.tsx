@@ -5,28 +5,30 @@ import Footer from '@/components/layout/Footer';
 import Hero from '@/components/home/Hero';
 import CategorySection from '@/components/home/CategorySection';
 import { ChevronRight } from 'lucide-react';
-import { TIPS_DATA } from './category/utils/categoryData';
 import ItemCard from '@/components/ui/ItemCard';
-import { Item } from '@/types/category';
-
-// Seleccionar un item de cada categoría para mostrar
-const FEATURED_ITEMS = [
-  // Tips (incluye excursiones y hospedajes migrados)
-  TIPS_DATA['tips'][0],
-  TIPS_DATA['tips'][8], // Una excursión migrada
-  TIPS_DATA['tips'][14], // Un hospedaje migrado
-  // Autos
-  TIPS_DATA['alquiler-autos'][0],
-  TIPS_DATA['alquiler-autos'][1],
-  // Ropa de Nieve
-  TIPS_DATA['ropa-nieve'][0],
-  // Peluquería
-  TIPS_DATA['peluqueria'][0],
-].filter(item => item !== undefined);
+import { getRandomTips, RandomTip } from '@/utils/randomTips';
 
 const Index = () => {
+  const [randomTips, setRandomTips] = useState<RandomTip[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
   useEffect(() => {
     window.scrollTo(0, 0);
+
+    // Cargar tips aleatorios
+    const loadRandomTips = async () => {
+      setIsLoading(true);
+      try {
+        const tips = await getRandomTips(4);
+        setRandomTips(tips);
+      } catch (error) {
+        console.error('Error loading random tips:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    loadRandomTips();
   }, []);
 
   return (
@@ -39,30 +41,50 @@ const Index = () => {
       {/* Categorías */}
       <CategorySection />
       
-      {/* Items Destacados */}
+      {/* Tips Aleatorios */}
       <div className="py-16">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold mb-4">
-            Items <span className="text-nextips-yellow">Destacados</span>
+            Tips para tu <span className="text-nextips-yellow">Viaje</span>
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto">
-            Descubre nuestras recomendaciones más populares para tu viaje a Bariloche
+            Descubre consejos únicos para disfrutar al máximo Bariloche. ¡Actualiza para ver más!
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 p-16">
-          {FEATURED_ITEMS.map((item, index) => (
-            <ItemCard
-              key={item.id}
-              id={item.id}
-              title={item.title}
-              description={item.description}
-              image={item.image}
-              category={item.category}
-              className="animate-scale-in"
-              style={{ animationDelay: `${index * 100}ms` }}
-            />
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 p-16">
+          {isLoading ? (
+            // Loading skeleton
+            Array.from({ length: 4 }).map((_, index) => (
+              <div
+                key={index}
+                className="bg-nextips-dark/50 rounded-xl p-6 animate-pulse"
+              >
+                <div className="bg-gray-700 h-48 rounded-lg mb-4"></div>
+                <div className="bg-gray-700 h-6 rounded mb-2"></div>
+                <div className="bg-gray-700 h-4 rounded mb-1"></div>
+                <div className="bg-gray-700 h-4 rounded w-3/4"></div>
+              </div>
+            ))
+          ) : randomTips.length > 0 ? (
+            randomTips.map((tip, index) => (
+              <ItemCard
+                key={tip.id}
+                id={tip.id}
+                title={tip.title}
+                description={tip.description}
+                image={tip.image}
+                category={tip.category}
+                className="animate-scale-in"
+                style={{ animationDelay: `${index * 100}ms` }}
+              />
+            ))
+          ) : (
+            // Fallback cuando no hay tips
+            <div className="col-span-full text-center text-gray-400">
+              <p>No hay tips disponibles en este momento.</p>
+            </div>
+          )}
         </div>
       </div>
       
