@@ -8,13 +8,18 @@ interface SectionHeaderProps {
 
 const SectionHeader: React.FC<SectionHeaderProps> = ({ image, title, description }) => {
   return (
-    <header className="relative w-full min-h-[320px] flex items-center justify-center overflow-hidden">
+    <header className="relative w-full min-h-[320px] flex items-center justify-center overflow-hidden bg-gradient-to-br from-nextips-aqua to-nextips-dark">
       {image && (
         <>
           <img
             src={image}
             alt="Fondo de sección"
             className="absolute inset-0 w-full h-full object-cover z-0"
+            onError={(e) => {
+              // Si la imagen no carga, ocultar el elemento
+              const target = e.target as HTMLImageElement;
+              target.style.display = 'none';
+            }}
           />
           {/* Overlay oscuro */}
           <div className="absolute inset-0 bg-black/60 z-10" />

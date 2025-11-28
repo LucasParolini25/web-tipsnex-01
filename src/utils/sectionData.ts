@@ -22,7 +22,7 @@ export const SECTION_DATA: Record<string, SectionData> = {
   },
   'peluqueria': {
     image: "https://images.unsplash.com/photo-1621605815971-fbc98d665033",
-    title: "Peluquería",
-    description: "Servicios profesionales de barbería y estilismo masculino"
+    title: "Barbería",
+    description: "Donde el estilo cobra vida."
   }
 }; 

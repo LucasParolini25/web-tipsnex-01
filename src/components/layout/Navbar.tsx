@@ -12,7 +12,7 @@ const CATEGORIES = [{
   name: 'Ropa de Nieve',
   path: '/categoria/ropa-nieve'
 }, {
-  name: 'Peluquería',
+  name: 'Barbería',
   path: '/categoria/peluqueria'
 }, {
   name: 'Contacto',
